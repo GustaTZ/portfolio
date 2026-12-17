@@ -53,7 +53,7 @@
           <button class="replay" type="button" id="replay">Executar de novo</button>
         </div>
         <pre id="term" aria-live="off"></pre>
-        <figcaption class="sr-only" style="position:absolute;left:-9999px">Resultado: Gustavo Torres de Almeida, Analista de Suporte Sênior na DIMEP Sistemas, com foco em SQL, Python e análise de causa raiz.</figcaption>
+        <figcaption class="sr-only">Resultado: Gustavo Torres de Almeida, Analista de Suporte Sênior na DIMEP Sistemas, com foco em SQL, Python e análise de causa raiz.</figcaption>
       </figure>
     </div>
   </div>
@@ -236,10 +236,8 @@
   const GITHUB_USER = "gustatz";
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  /* ---------- Console ---------- */
   const term = document.getElementById("term");
   const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
-  // Each query line: [prompt, html segments] typed char by char
   const query = [
     ["mysql> ", [["kw","SELECT"],["t"," nome, cargo, empresa, foco, status"]]],
     ["    -> ", [["kw","FROM"],["t"," profissionais"]]],
@@ -270,7 +268,6 @@
   function run(){
     clearTimeout(timer);
     if (reduce){ term.innerHTML = fullQueryHTML() + resultHTML(); return; }
-    // flatten to chars
     const steps = [];
     query.forEach(([p,segs],li) => {
       steps.push({line:li, prompt:p});
@@ -306,13 +303,10 @@
   document.getElementById("replay").addEventListener("click", run);
   run();
 
-  /* ---------- GitHub repos ---------- */
   const list = document.getElementById("repos");
   const CACHE_KEY = "repos-" + GITHUB_USER;
-  const CACHE_MS = 60 * 60 * 1000; // 1 hora
+  const CACHE_MS = 60 * 60 * 1000;
 
-  // Lista fixa usada quando a API do GitHub não responde.
-  // Atualize à mão se quiser destacar outros projetos.
   const FALLBACK_REPOS = [
     { name: "portfolio",      language: "CSS" },
     { name: "Dev_Projects",   language: "HTML" },
