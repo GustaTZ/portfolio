@@ -161,3 +161,6 @@ footer{background:var(--ink);color:#7F93A8;font-size:.88rem;padding:1.5rem 0 2.5
   html{scroll-behavior:auto}
   .caret{animation:none}
 }
+
+/* Mensagem simples dentro da lista de projetos */
+.repos .r-empty a{display:inline;padding:0;text-decoration:underline}
